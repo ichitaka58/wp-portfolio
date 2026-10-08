@@ -15,6 +15,7 @@ services:
     volumes:
       - wp_data:/var/www/html
       - ./php/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro # ro:読み取り専用
+      - ./themes/ichitaka58:/var/www/html/wp-content/themes/ichitaka58
 
   db:
     image: mysql:8.4 # LTS(長期サポート版)
