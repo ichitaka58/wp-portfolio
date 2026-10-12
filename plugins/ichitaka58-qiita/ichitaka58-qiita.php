@@ -13,9 +13,13 @@ if (!defined('ABSPATH')) {
 
 function ichitaka58_qiita_render()
 {
-  $response = wp_remote_get('https://qiita.com/api/v2/items?query=user:ichitaka58&per_page=20');
-  $body = wp_remote_retrieve_body($response);
-  $articles = json_decode($body, true);
+  $articles = get_transient('ichitaka58_qiita_articles');
+  if($articles === false) {
+    $response = wp_remote_get('https://qiita.com/api/v2/items?query=user:ichitaka58&per_page=20');
+    $body = wp_remote_retrieve_body($response);
+    $articles = json_decode($body, true); // true: 連想配列で受け取る
+    set_transient('ichitaka58_qiita_articles', $articles, HOUR_IN_SECONDS);
+  }
   $html = '';
   foreach($articles as $article) {
     $url = esc_url($article['url']);
