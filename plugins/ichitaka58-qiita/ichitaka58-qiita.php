@@ -36,11 +36,16 @@ function ichitaka58_qiita_render()
   foreach ($articles as $article) {
     $url = esc_url($article['url']);
     $title = esc_html($article['title']);
-    $html .= '<li>
-    <a href="' . $url . '" target="_blank" rel="noopener">' . $title . '</a>
+    // esc_attr: htmlの属性値をエスケープ
+    $datetime = esc_attr($article['created_at']);
+    // strtotime: 文字列をタイムスタンプに変換 wp_date: タイムスタンプを指定した書式にする
+    $date = esc_html(wp_date('Y年n月j日', strtotime($article['created_at'])));
+    $html .= '<li class="ichitaka58-qiita__item">
+    <a class="ichitaka58-qiita__link" href="' . $url . '" target="_blank" rel="noopener">' . $title . '</a>
+    <time class="ichitaka58-qiita__date" datetime="' . $datetime . '">' . $date . '</time>
     </li>';
   }
-  return '<ul>' . $html . '</ul>';
+  return '<ul class="ichitaka58-qiita">' . $html . '</ul>';
 }
 
 function ichitaka58_qiita_register_shortcode()
