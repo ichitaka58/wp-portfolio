@@ -53,3 +53,12 @@ function ichitaka58_qiita_register_shortcode()
   add_shortcode('ichitaka58_qiita', 'ichitaka58_qiita_render');
 }
 add_action('init', 'ichitaka58_qiita_register_shortcode');
+
+function ichitaka58_qiita_enqueue_style()
+{
+  wp_enqueue_style(
+    'ichitaka58-qiita',
+    plugin_dir_url(__FILE__) . 'style.css'
+  );
+}
+add_action('wp_enqueue_scripts', 'ichitaka58_qiita_enqueue_style');
