@@ -1,0 +1,48 @@
+.ichitaka58-qiita {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding: 0;
+}
+
+@media (min-width: 600px) {
+  .ichitaka58-qiita {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ichitaka58-qiita__item {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #c7c3c3;
+  border-radius: 8px;
+  box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.2s;
+  box-sizing: border-box;
+  position: relative;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ichitaka58-qiita__item:hover {
+  box-shadow: 0px 5px 15px 0px rgba(0, 0, 0, 0.15);
+}
+
+.ichitaka58-qiita__link {
+  text-decoration: none;
+  color: var(--wp--preset--color--custom-ink);
+}
+
+.ichitaka58-qiita__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.ichitaka58-qiita__date {
+  font-size: var(--wp--preset--font-size--small);
+  color: var(--wp--preset--color--custom-muted);
+}
