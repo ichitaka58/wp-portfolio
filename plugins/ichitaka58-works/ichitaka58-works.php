@@ -11,6 +11,7 @@ if (!defined('ABSPATH')) {
   exit;
 }
 
+// カスタム投稿タイプworkを登録する
 function ichitaka58_works_custom_post_type()
 {
   $labels = array(
@@ -41,3 +42,27 @@ function ichitaka58_works_custom_post_type()
   register_post_type('work', $args);
 }
 add_action('init', 'ichitaka58_works_custom_post_type');
+
+// skillタクソノミーを登録する
+function ichitaka58_works_skill_taxonomy()
+{
+  $labels = array(
+    'name' => 'Skills',
+    'singular_name' => 'Skill',
+  );
+
+  $rewrite = array(
+    'slug' => 'skill'
+  );
+
+  $args = array(
+    'labels' => $labels,
+    'hierarchical' => false,
+    'show_in_rest' => true,
+    'show_admin_column' => true,
+    'rewrite' => $rewrite,
+  );
+
+  register_taxonomy('skill', 'work', $args);
+}
+add_action('init', 'ichitaka58_works_skill_taxonomy');
