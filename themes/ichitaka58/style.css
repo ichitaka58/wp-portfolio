@@ -14,3 +14,25 @@ Template: twentytwentyfive
 Text Domain: ichitaka58
 Tags: 
 */
+
+.skill-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.skill-badges .skill-badges__item {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 8px;
+  line-height: 16px;
+  border-radius: 2rem;
+  background-color: #f5f0e8;
+  color: var(--wp--preset--color--custom-text);
+  white-space: nowrap;
+  box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.1);
+}
+
+.skill-badges .wp-block-post-terms__separator {
+  display: none;
+}
