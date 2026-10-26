@@ -133,3 +133,39 @@ function ichitaka58_works_save_links_meta_box($post_id)
   }
 }
 add_action('save_post_work', 'ichitaka58_works_save_links_meta_box');
+
+// [work_links] の中身：GitHub / Demo へのリンクを出力する（URLが入力されているものだけ）
+// 出力例：<div class="work-links"><a href="https://github.com/..." ...>GitHub</a><a href="https://..." ...>Demo</a></div>
+function ichitaka58_works_links_render()
+{
+  // Query Loop の中で呼ばれるので、今表示しているカードの work の ID が取れる
+  $ID = get_the_ID();
+  // URLが未入力のときは '' が返る
+  $github_url = esc_url(get_post_meta($ID, '_ichitaka58_github_url', true));
+  $demo_url = esc_url(get_post_meta($ID, '_ichitaka58_demo_url', true));
+
+  // URLがあるものだけ <a> を作る（target="_blank" で新しいタブで開く）
+  $github_links = $github_url === '' ? '' : '<a href="' . $github_url . '" target="_blank" rel="noopener noreferrer">GitHub</a>' ;
+  $demo_links = $demo_url === '' ? '' : '<a href="' . $demo_url . '" target="_blank" rel="noopener noreferrer">Demo</a>';
+  $html = $github_links . $demo_links;
+
+  // どちらも無いときは、空の <div> を出さずに何も表示しない
+  return $html === '' ? '' : '<div class="work-links">' . $html . '</div>';
+}
+
+// ショートコード [work_links] を登録する
+function ichitaka58_works_register_links_shortcode()
+{
+  // add_shortcode( ショートコード名, 呼び出す関数名 );
+  add_shortcode('work_links', 'ichitaka58_works_links_render');
+}
+add_action('init', 'ichitaka58_works_register_links_shortcode');
+
+// ショートコードブロックは通常、Query Loop が終わってから実行されるため、
+// get_the_ID() がカードの work ではなく固定ページ Home の ID になってしまう。
+// ブロックを描いた時点で実行して、カードの work の ID が取れるようにする
+function ichitaka58_works_do_shortcode_in_loop($block_content)
+{
+  return do_shortcode($block_content);
+}
+add_filter('render_block_core/shortcode', 'ichitaka58_works_do_shortcode_in_loop');
