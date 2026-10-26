@@ -44,8 +44,35 @@ Tags:
   overflow: hidden;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
   transition: box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 16px;
 }
 
 .work-cards .wp-block-post:hover {
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.work-cards .wp-block-post-featured-image {
+  margin: 0 0 16px;
+}
+
+.work-cards .wp-block-post-title {
+  margin: 0 16px 4px;
+  font-size: 16px;
+  line-height: 1.375;
+}
+
+.work-cards .wp-block-post-excerpt {
+  margin: 0 16px 8px;
+  font-size: 11px;
+  color: var(--wp--preset--color--custom-muted);
+}
+
+.work-cards .skill-badges {
+  margin: 0 16px 8px;
+}
+
+.work-cards .work-links {
+  margin: auto 16px 0;
 }
