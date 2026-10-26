@@ -36,3 +36,16 @@ Tags:
 .skill-badges .wp-block-post-terms__separator {
   display: none;
 }
+
+.work-cards .wp-block-post {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s;
+}
+
+.work-cards .wp-block-post:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
