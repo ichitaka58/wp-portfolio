@@ -37,6 +37,10 @@ Tags:
   display: none;
 }
 
+.work-cards {
+  row-gap: 32px;
+}
+
 .work-cards .wp-block-post {
   background: #fff;
   border: 1px solid #e5e5e5;
@@ -47,6 +51,10 @@ Tags:
   display: flex;
   flex-direction: column;
   padding-bottom: 16px;
+  width: 100%;
+  max-width: 320px;
+  margin-inline: auto;
+  box-sizing: border-box;
 }
 
 .work-cards .wp-block-post:hover {
