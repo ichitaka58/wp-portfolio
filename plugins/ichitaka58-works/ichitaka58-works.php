@@ -28,6 +28,7 @@ function ichitaka58_works_custom_post_type()
     'editor',
     'thumbnail',
     'excerpt',
+    'page-attributes',
   );
 
   $args = array(
@@ -153,7 +154,7 @@ function ichitaka58_works_links_render()
   // URLがあるものだけ <a> を作る（target="_blank" で新しいタブで開く）
   $github_links = $github_url === '' ? '' :
     '<a href="' . $github_url . '" target="_blank" rel="noopener noreferrer">' . $github_icon . '<span>GitHub</span>'
-    . $new_tab_text . '</a>' ;
+    . $new_tab_text . '</a>';
   $demo_links = $demo_url === '' ? '' :
     '<a href="' . $demo_url . '" target="_blank" rel="noopener noreferrer">' . $demo_icon . '<span>Demo</span>'
     . $new_tab_text . '</a>';
@@ -195,3 +196,14 @@ function ichitaka58_works_enqueue_style()
   );
 }
 add_action('wp_enqueue_scripts', 'ichitaka58_works_enqueue_style');
+
+// Works の Query Loopを「順序」の小さい順に並べる
+function ichitaka58_works_order_by_menu_order($query)
+{
+  if ($query['post_type'] === 'work') {
+    $query['orderby'] = 'menu_order';
+    $query['order'] = 'ASC';
+  }
+  return $query;
+}
+add_filter('query_loop_block_query_vars', 'ichitaka58_works_order_by_menu_order');
