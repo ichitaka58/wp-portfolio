@@ -1,0 +1,14 @@
+.work-links {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  padding-top: 8px;
+}
+
+.work-links a {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: inherit;
+  text-decoration: none;
+}

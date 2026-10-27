@@ -174,8 +174,24 @@ add_action('init', 'ichitaka58_works_register_links_shortcode');
 // ショートコードブロックは通常、Query Loop が終わってから実行されるため、
 // get_the_ID() がカードの work ではなく固定ページ Home の ID になってしまう。
 // ブロックを描いた時点で実行して、カードの work の ID が取れるようにする
+// ショートコードブロックは中身を <p> で包むため、そのまま実行すると
+// <p><div class="work-links">...</div></p> となり、ブラウザが空の <p> を作ってしまう。
+// ショートコードだけを包んでいる <p> を shortcode_unautop() で外してから実行する
 function ichitaka58_works_do_shortcode_in_loop($block_content)
 {
+  $block_content = shortcode_unautop($block_content);
   return do_shortcode($block_content);
 }
 add_filter('render_block_core/shortcode', 'ichitaka58_works_do_shortcode_in_loop');
+
+// プラグインのstyle.cssを読み込む（バージョンにファイルの更新時刻を使い、CSSを直すたびにキャッシュが更新されるようにする）
+function ichitaka58_works_enqueue_style()
+{
+  wp_enqueue_style(
+    'ichitaka58-works',
+    plugin_dir_url(__FILE__) . 'style.css',
+    array(),
+    filemtime(plugin_dir_path(__FILE__) . 'style.css')
+  );
+}
+add_action('wp_enqueue_scripts', 'ichitaka58_works_enqueue_style');
