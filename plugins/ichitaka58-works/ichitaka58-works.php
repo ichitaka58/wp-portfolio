@@ -34,7 +34,7 @@ function ichitaka58_works_custom_post_type()
   $args = array(
     'labels' => $labels,
     'public' => true,
-    'has_archive' => true,
+    'has_archive' => false,
     'rewrite' => $rewrite,
     'show_in_rest' => true,
     'supports' => $supports,
@@ -207,3 +207,14 @@ function ichitaka58_works_order_by_menu_order($query)
   return $query;
 }
 add_filter('query_loop_block_query_vars', 'ichitaka58_works_order_by_menu_order');
+
+// work の詳細ページと skill の一覧ページを 404 にする
+function ichitaka58_works_redirect_to_404()
+{
+  if (is_singular('work') || is_tax('skill')) {
+    global $wp_query;
+    $wp_query->set_404();
+    status_header(404);
+  }
+}
+add_action('template_redirect', 'ichitaka58_works_redirect_to_404');
