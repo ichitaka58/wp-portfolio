@@ -84,3 +84,8 @@ Tags:
 .work-cards .work-links {
   margin: auto 16px 0;
 }
+
+.contact-social .wp-social-link {
+  border-radius: 4px;
+  border: 1px solid #e5e5e5;
+}
