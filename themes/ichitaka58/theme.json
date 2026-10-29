@@ -1,240 +1,253 @@
 {
-	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
-	"version": 3,
-	"settings": {
-		"color": {
-			"palette": [
-				{
-					"color": "#f5f0e6",
-					"name": "Base",
-					"slug": "custom-base"
-				},
-				{
-					"color": "#1c1a6a",
-					"name": "Ink",
-					"slug": "custom-ink"
-				},
-				{
-					"color": "#2556dc",
-					"name": "Accent",
-					"slug": "custom-accent"
-				},
-				{
-					"color": "#2b2a33",
-					"name": "Text",
-					"slug": "custom-text"
-				},
-				{
-					"color": "#6b6a75",
-					"name": "Muted",
-					"slug": "custom-muted"
-				},
-				{
-					"color": "#fafaf9",
-					"name": "Surface",
-					"slug": "custom-surface"
-				}
-			]
-		},
-		"layout": {
-			"contentSize": "680px",
-			"wideSize": "1200px"
-		},
-		"typography": {
-			"fontFamilies": [
-				{
-					"fontFace": [
-						{
-							"fontFamily": "Vollkorn",
-							"fontStyle": "normal",
-							"fontWeight": "400 900",
-							"src": [
-								"file:./assets/fonts/vollkorn/Vollkorn-VariableFont_wght.woff2"
-							]
-						},
-						{
-							"fontFamily": "Vollkorn",
-							"fontStyle": "italic",
-							"fontWeight": "400 900",
-							"src": [
-								"file:./assets/fonts/vollkorn/Vollkorn-Italic-VariableFont_wght.woff2"
-							]
-						}
-					],
-					"fontFamily": "Vollkorn, serif",
-					"name": "Vollkorn",
-					"slug": "vollkorn"
-				},
-				{
-					"fontFace": [
-						{
-							"fontFamily": "\"Fira Code\"",
-							"fontStyle": "normal",
-							"fontWeight": "300 700",
-							"src": [
-								"file:./assets/fonts/fira-code/FiraCode-VariableFont_wght.woff2"
-							]
-						}
-					],
-					"fontFamily": "\"Fira Code\", monospace",
-					"name": "Fira Code",
-					"slug": "fira-code"
-				},
-				{
-					"fontFace": [
-						{
-							"fontFamily": "\"Shippori Mincho\"",
-							"fontStyle": "normal",
-							"fontWeight": "600",
-							"src": "http://localhost:8080/wp-content/uploads/fonts/VdGDAZweH5EbgHY6YExcZfDoj0B4A9Gm4ZEO5-2zg.woff2"
-						}
-					],
-					"fontFamily": "\"Shippori Mincho\", serif",
-					"name": "Shippori Mincho",
-					"slug": "shippori-mincho"
-				},
-				{
-					"fontFace": [
-						{
-							"fontFamily": "\"Zen Kaku Gothic New\"",
-							"fontStyle": "normal",
-							"fontWeight": "400",
-							"src": "http://localhost:8080/wp-content/uploads/fonts/gNMYW2drQpDw0GjzrVNFf_valaDBcznOkj5iTWz5UGA.woff2"
-						}
-					],
-					"fontFamily": "\"Zen Kaku Gothic New\", sans-serif",
-					"name": "Zen Kaku Gothic New",
-					"slug": "zen-kaku-gothic-new"
-				}
-			]
-		}
-	},
-	"styles": {
-		"blocks": {
-			"core/post-author-name": {
-				"typography": {
-					"fontWeight": "300"
-				}
-			},
-			"core/post-terms": {
-				"typography": {
-					"fontWeight": "300"
-				}
-			},
-			"core/post-title": {
-				"typography": {
-					"fontWeight": "400",
-					"letterSpacing": "-0.96px"
-				}
-			},
-			"core/pullquote": {
-				"elements": {
-					"cite": {
-						"typography": {
-							"fontFamily": "var(--wp--preset--font-family--fira-code)",
-							"fontWeight": "300",
-							"letterSpacing": "-0.14px"
-						}
-					}
-				},
-				"typography": {
-					"fontFamily": "var(--wp--preset--font-family--vollkorn)",
-					"fontSize": "var(--wp--preset--font-size--x-large)",
-					"fontWeight": "400"
-				}
-			},
-			"core/quote": {
-				"typography": {
-					"fontFamily": "var(--wp--preset--font-family--fira-code)",
-					"fontWeight": "500",
-					"letterSpacing": "-0.18px"
-				}
-			},
-			"core/site-title": {
-				"typography": {
-					"fontFamily": "var(--wp--preset--font-family--vollkorn)",
-					"fontSize": "var(--wp--preset--font-size--x-large)"
-				}
-			}
-		},
-		"color": {
-			"background": "var(--wp--preset--color--custom-surface)",
-			"text": "var(--wp--preset--color--custom-text)"
-		},
-		"css": "html { scroll-behavior: smooth; }",
-		"elements": {
-			"button": {
-				"color": {
-					"background": "var(--wp--preset--color--custom-accent)",
-					"text": "var(--wp--preset--color--accent-5)"
-				},
-				"typography": {
-					"fontFamily": "var(--wp--preset--font-family--fira-code)",
-					"fontSize": "var(--wp--preset--font-size--medium)",
-					"fontWeight": "400",
-					"letterSpacing": "-0.36px"
-				}
-			},
-			"h1": {
-				"typography": {
-					"fontSize": "var(--wp--preset--font-size--xx-large)",
-					"letterSpacing": "-0.96px;"
-				}
-			},
-			"h2": {
-				"typography": {
-					"fontSize": "var(--wp--preset--font-size--x-large)",
-					"letterSpacing": "-0.96px"
-				}
-			},
-			"h3": {
-				"typography": {
-					"fontSize": "var(--wp--preset--font-size--large)",
-					"letterSpacing": "-0.64px"
-				}
-			},
-			"h4": {
-				"typography": {
-					"fontSize": "28px",
-					"letterSpacing": "-0.56px"
-				}
-			},
-			"h5": {
-				"typography": {
-					"fontSize": "24px",
-					"letterSpacing": "-0.48px"
-				}
-			},
-			"heading": {
-				"color": {
-					"text": "var(--wp--preset--color--custom-ink)"
-				},
-				"typography": {
-					"fontFamily": "var(--wp--preset--font-family--shippori-mincho)",
-					"fontStyle": "normal",
-					"fontWeight": "600",
-					"letterSpacing": "0.05em",
-					"lineHeight": "1.43"
-				}
-			},
-			"link": {
-				":hover": {
-					"color": {
-						"text": "var(--wp--preset--color--custom-ink)"
-					}
-				},
-				"color": {
-					"text": "var(--wp--preset--color--custom-accent)"
-				}
-			}
-		},
-		"typography": {
-			"fontFamily": "var(--wp--preset--font-family--zen-kaku-gothic-new)",
-			"fontSize": "var(--wp--preset--font-size--medium)",
-			"fontStyle": "normal",
-			"fontWeight": "700",
-			"letterSpacing": "0.04em",
-			"lineHeight": "1.7"
-		}
-	}
+  "$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+  "version": 3,
+  "settings": {
+    "color": {
+      "palette": [
+        {
+          "color": "#f5f0e6",
+          "name": "Base",
+          "slug": "custom-base"
+        },
+        {
+          "color": "#1c1a6a",
+          "name": "Ink",
+          "slug": "custom-ink"
+        },
+        {
+          "color": "#2556dc",
+          "name": "Accent",
+          "slug": "custom-accent"
+        },
+        {
+          "color": "#2b2a33",
+          "name": "Text",
+          "slug": "custom-text"
+        },
+        {
+          "color": "#6b6a75",
+          "name": "Muted",
+          "slug": "custom-muted"
+        },
+        {
+          "color": "#fafaf9",
+          "name": "Surface",
+          "slug": "custom-surface"
+        }
+      ]
+    },
+    "layout": {
+      "contentSize": "680px",
+      "wideSize": "1200px"
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "fontFace": [
+            {
+              "fontFamily": "Vollkorn",
+              "fontStyle": "normal",
+              "fontWeight": "400 900",
+              "src": [
+                "file:./assets/fonts/vollkorn/Vollkorn-VariableFont_wght.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Vollkorn",
+              "fontStyle": "italic",
+              "fontWeight": "400 900",
+              "src": [
+                "file:./assets/fonts/vollkorn/Vollkorn-Italic-VariableFont_wght.woff2"
+              ]
+            }
+          ],
+          "fontFamily": "Vollkorn, serif",
+          "name": "Vollkorn",
+          "slug": "vollkorn"
+        },
+        {
+          "fontFace": [
+            {
+              "fontFamily": "\"Fira Code\"",
+              "fontStyle": "normal",
+              "fontWeight": "300 700",
+              "src": [
+                "file:./assets/fonts/fira-code/FiraCode-VariableFont_wght.woff2"
+              ]
+            }
+          ],
+          "fontFamily": "\"Fira Code\", monospace",
+          "name": "Fira Code",
+          "slug": "fira-code"
+        },
+        {
+          "fontFace": [
+            {
+              "fontFamily": "\"Plus Jakarta Sans\"",
+              "fontStyle": "normal",
+              "fontWeight": "400",
+              "src": [
+                "file:./assets/fonts/plus-jakarta-sans/plus-jakarta-sans-400-normal.woff2"
+              ]
+            },
+            {
+              "fontFamily": "\"Plus Jakarta Sans\"",
+              "fontStyle": "normal",
+              "fontWeight": "600",
+              "src": [
+                "file:./assets/fonts/plus-jakarta-sans/plus-jakarta-sans-600-normal.woff2"
+              ]
+            },
+            {
+              "fontFamily": "\"Plus Jakarta Sans\"",
+              "fontStyle": "normal",
+              "fontWeight": "700",
+              "src": [
+                "file:./assets/fonts/plus-jakarta-sans/plus-jakarta-sans-700-normal.woff2"
+              ]
+            },
+            {
+              "fontFamily": "\"Plus Jakarta Sans\"",
+              "fontStyle": "normal",
+              "fontWeight": "800",
+              "src": [
+                "file:./assets/fonts/plus-jakarta-sans/plus-jakarta-sans-800-normal.woff2"
+              ]
+            }
+          ],
+          "fontFamily": "\"Plus Jakarta Sans\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Yu Gothic\", Meiryo, sans-serif",
+          "name": "Plus Jakarta Sans",
+          "slug": "plus-jakarta-sans"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "blocks": {
+      "core/post-author-name": {
+        "typography": {
+          "fontWeight": "300"
+        }
+      },
+      "core/post-terms": {
+        "typography": {
+          "fontWeight": "300"
+        }
+      },
+      "core/post-title": {
+        "typography": {
+          "fontWeight": "400",
+          "letterSpacing": "-0.96px"
+        }
+      },
+      "core/pullquote": {
+        "elements": {
+          "cite": {
+            "typography": {
+              "fontFamily": "var(--wp--preset--font-family--fira-code)",
+              "fontWeight": "300",
+              "letterSpacing": "-0.14px"
+            }
+          }
+        },
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--vollkorn)",
+          "fontSize": "var(--wp--preset--font-size--x-large)",
+          "fontWeight": "400"
+        }
+      },
+      "core/quote": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--fira-code)",
+          "fontWeight": "500",
+          "letterSpacing": "-0.18px"
+        }
+      },
+      "core/site-title": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--plus-jakarta-sans)",
+          "fontSize": "var(--wp--preset--font-size--x-large)"
+        }
+      }
+    },
+    "color": {
+      "background": "var(--wp--preset--color--custom-surface)",
+      "text": "var(--wp--preset--color--custom-text)"
+    },
+    "css": "html { scroll-behavior: smooth; }",
+    "elements": {
+      "button": {
+        "color": {
+          "background": "var(--wp--preset--color--custom-accent)",
+          "text": "var(--wp--preset--color--accent-5)"
+        },
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--fira-code)",
+          "fontSize": "var(--wp--preset--font-size--medium)",
+          "fontWeight": "400",
+          "letterSpacing": "-0.36px"
+        }
+      },
+      "h1": {
+        "typography": {
+          "fontSize": "var(--wp--preset--font-size--xx-large)",
+          "letterSpacing": "-0.96px;"
+        }
+      },
+      "h2": {
+        "typography": {
+          "fontSize": "var(--wp--preset--font-size--x-large)",
+          "letterSpacing": "-0.96px"
+        }
+      },
+      "h3": {
+        "typography": {
+          "fontSize": "var(--wp--preset--font-size--large)",
+          "letterSpacing": "-0.64px"
+        }
+      },
+      "h4": {
+        "typography": {
+          "fontSize": "28px",
+          "letterSpacing": "-0.56px"
+        }
+      },
+      "h5": {
+        "typography": {
+          "fontSize": "24px",
+          "letterSpacing": "-0.48px"
+        }
+      },
+      "heading": {
+        "color": {
+          "text": "var(--wp--preset--color--custom-ink)"
+        },
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--plus-jakarta-sans)",
+          "fontStyle": "normal",
+          "fontWeight": "700",
+          "letterSpacing": "0.05em",
+          "lineHeight": "1.43"
+        }
+      },
+      "link": {
+        ":hover": {
+          "color": {
+            "text": "var(--wp--preset--color--custom-ink)"
+          }
+        },
+        "color": {
+          "text": "var(--wp--preset--color--custom-accent)"
+        }
+      }
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--plus-jakarta-sans)",
+      "fontSize": "var(--wp--preset--font-size--medium)",
+      "fontStyle": "normal",
+      "fontWeight": "400",
+      "letterSpacing": "0.04em",
+      "lineHeight": "1.7"
+    }
+  }
 }
