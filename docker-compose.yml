@@ -16,6 +16,7 @@ services:
       - wp_data:/var/www/html
       - ./php/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro # ro:読み取り専用
       - ./themes/ichitaka58:/var/www/html/wp-content/themes/ichitaka58
+      - ./themes/ichitaka58-mono:/var/www/html/wp-content/themes/ichitaka58-mono
       - ./plugins/ichitaka58-qiita:/var/www/html/wp-content/plugins/ichitaka58-qiita
       - ./plugins/ichitaka58-works:/var/www/html/wp-content/plugins/ichitaka58-works
 
