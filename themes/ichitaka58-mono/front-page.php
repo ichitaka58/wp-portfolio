@@ -37,8 +37,16 @@
     </div>
   </section>
   <section id="contact">
-    <h2>Contact</h2>
-    <img src="<?php echo esc_url(get_theme_file_uri('assets/images/contact.webp')); ?>" alt="">
+    <div class="contact-bg"></div>
+    <div class="contact-inner">
+      <p class="section-label">05 &mdash; CONTACT</p>
+      <h2 class="section-title">Contact</h2>
+      <p class="contact-text">お仕事・勉強会など、お気軽にお問い合わせください。</p>
+      <ul class="contact-links">
+        <li><a href="https://github.com/ichitaka58">GITHUB</a></li>
+        <li><a href="https://x.com/taka_ichi58">X (TWITTER)</a></li>
+      </ul>
+    </div>
   </section>
 </main>
 <?php get_footer(); ?>
