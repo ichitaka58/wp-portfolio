@@ -97,7 +97,7 @@ a:hover {
   font-family: var(--font-serif-en);
   font-weight: 300;
   font-size: 200px;
-  line-height: .85em;
+  line-height: .85;
   letter-spacing: -.02em;
   color: var(--color-white);
   mix-blend-mode: difference;
