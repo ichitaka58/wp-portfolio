@@ -10,3 +10,116 @@ License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: ichitaka58-mono
 */
+
+:root {
+  --color-black: #141414;
+  --color-white: #FFFFFF;
+  --color-text-muted: #6B6B6B;
+  --color-border: #E4E4E4;
+  --font-serif-en: 'Cormorant Garamond', serif; /* 英語の明朝体（セリフ体） */
+  --font-serif-ja: 'Shippori Mincho', serif; /* 日本語の明朝体 */
+  --font-sans: 'Noto Sans JP', sans-serif; /* ゴシック体（本文） */
+}
+
+body {
+  margin: 0;
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-sans);
+  font-weight: 300;
+}
+
+a {
+  color: var(--color-black);
+}
+
+a:hover {
+  color: var(--color-text-muted);
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 32px 56px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-logo {
+  font-family: var(--font-serif-en);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: .32em;
+  text-decoration: none;
+}
+
+.site-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 40px;
+  font-family: var(--font-serif-en);
+  font-size: 15px;
+  letter-spacing: .24em;
+}
+
+.site-nav a {
+  text-decoration: none;
+}
+
+.site-footer {
+  background: var(--color-black);
+  color: var(--color-white);
+  padding: 40px 56px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: var(--font-serif-en);
+  font-size: 15px;
+  letter-spacing: .24em;
+}
+
+#hero {
+  position: relative;
+  display: flex;
+  height: 860px;
+}
+
+#hero h1 {
+  position: absolute;
+  left: 56px;
+  bottom: 40px;
+  margin: 0;
+  font-family: var(--font-serif-en);
+  font-weight: 300;
+  font-size: 200px;
+  line-height: .85;
+  letter-spacing: -.02em;
+  color: var(--color-white);
+  mix-blend-mode: difference;
+}
+
+.hero-copy {
+  flex: 1;
+  padding: 96px 56px;
+  writing-mode: vertical-rl;
+}
+
+.hero-copy p {
+  margin: 0;
+  font-family: var(--font-serif-ja);
+  font-size: 22px;
+  line-height: 2.4;
+  letter-spacing: .3em;
+}
+
+.hero-photo {
+  display: block;
+  width: 62%;
+  height: 100%;
+  object-fit: cover;
+}
