@@ -36,3 +36,49 @@ a {
 a:hover {
   color: var(--color-text-muted);
 }
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 32px 56px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-logo {
+  font-family: var(--font-serif-en);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: .32em;
+  text-decoration: none;
+}
+
+.site-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 40px;
+  font-family: var(--font-serif-en);
+  font-size: 15px;
+  letter-spacing: .24em;
+}
+
+.site-nav a {
+  text-decoration: none;
+}
+
+.site-footer {
+  background: var(--color-black);
+  color: var(--color-white);
+  padding: 40px 56px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: var(--font-serif-en);
+  font-size: 15px;
+  letter-spacing: .24em;
+}
