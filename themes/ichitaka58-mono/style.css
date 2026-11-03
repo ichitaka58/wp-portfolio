@@ -10,3 +10,29 @@ License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: ichitaka58-mono
 */
+
+:root {
+  --color-black: #141414;
+  --color-white: #FFFFFF;
+  --color-text-muted: #6B6B6B;
+  --color-border: #E4E4E4;
+  --font-serif-en: 'Cormorant Garamond', serif; /* 英語の明朝体（セリフ体） */
+  --font-serif-ja: 'Shippori Mincho', serif; /* 日本語の明朝体 */
+  --font-sans: 'Noto Sans JP', sans-serif; /* ゴシック体（本文） */
+}
+
+body {
+  margin: 0;
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-sans);
+  font-weight: 300;
+}
+
+a {
+  color: var(--color-black);
+}
+
+a:hover {
+  color: var(--color-text-muted);
+}
