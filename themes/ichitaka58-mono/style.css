@@ -82,3 +82,44 @@ a:hover {
   font-size: 15px;
   letter-spacing: .24em;
 }
+
+#hero {
+  position: relative;
+  display: flex;
+  height: 860px;
+}
+
+#hero h1 {
+  position: absolute;
+  left: 56px;
+  bottom: 40px;
+  margin: 0;
+  font-family: var(--font-serif-en);
+  font-weight: 300;
+  font-size: 200px;
+  line-height: .85em;
+  letter-spacing: -.02em;
+  color: var(--color-white);
+  mix-blend-mode: difference;
+}
+
+.hero-copy {
+  flex: 1;
+  padding: 96px 56px;
+  writing-mode: vertical-rl;
+}
+
+.hero-copy p {
+  margin: 0;
+  font-family: var(--font-serif-ja);
+  font-size: 22px;
+  line-height: 2.4;
+  letter-spacing: .3em;
+}
+
+.hero-photo {
+  display: block;
+  width: 62%;
+  height: 100%;
+  object-fit: cover;
+}
