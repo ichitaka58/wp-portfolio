@@ -5,13 +5,13 @@
     <div class="hero-copy">
       <p>三十年以上勤めたＴＶ業界を退社<br>Ｏｖｅｒ５０でプログラミングを始めた人</p>
     </div>
-    <img src="<?php echo esc_url(get_theme_file_uri('assets/images/hero.webp')); ?>" alt="空を見上げたヤシの木のシルエット" class="hero-photo">
+    <img src="<?php echo esc_url(get_theme_file_uri('assets/images/hero.webp')); ?>" alt="空を見上げたヤシの木のシルエット" class="photo hero-photo">
   </section>
   <section id="about">
     <div class="container about-layout">
       <div class="about-side">
         <p class="section-label">01 &mdash; ABOUT</p>
-        <img src="<?php echo esc_url(get_theme_file_uri('assets/images/about.webp')); ?>" alt="ヨットのマストと茅葺き屋根" class="about-photo">
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/images/about.webp')); ?>" alt="ヨットのマストと茅葺き屋根" class="photo about-photo">
       </div>
       <div class="about-main">
         <h2 class="section-title">About</h2>
