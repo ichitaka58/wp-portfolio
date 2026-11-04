@@ -271,3 +271,59 @@ a:hover {
 .photo:hover {
   filter: grayscale(0) contrast(1);
 }
+
+.about-sub {
+  margin: 8px 0 56px;
+  font-family: var(--font-serif-ja);
+  font-size: 15px;
+  letter-spacing: .3em;
+  color: var(--color-text-muted);
+}
+
+.about-body {
+  font-size: 15px;
+  line-height: 2.2;
+  letter-spacing: .04em;
+}
+
+.about-body p {
+  margin: 0 0 20px;
+}
+
+.about-body figure {
+  margin: 64px 0 0 ;
+}
+
+.about-body table {
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.about-body td {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  padding: 16px 0;
+}
+
+.about-body td:first-child {
+  width: 120px;
+  font-family: var(--font-serif-ja);
+  font-weight: 500;
+}
+
+.about-body tr:first-child td {
+  border-top-color: var(--color-black);
+}
+
+.about-body tr:last-child td {
+  border-bottom: 1px solid var(--color-black);
+}
+
+.about-body .has-inline-color {
+  filter: grayscale(1);
+  transition: filter 1.2s ease;
+}
+
+.about-body .has-inline-color:hover {
+  filter: grayscale(0);
+}
