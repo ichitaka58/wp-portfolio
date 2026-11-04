@@ -5,24 +5,52 @@
     <div class="hero-copy">
       <p>三十年以上勤めたＴＶ業界を退社<br>Ｏｖｅｒ５０でプログラミングを始めた人</p>
     </div>
-    <img src="<?php echo esc_url(get_theme_file_uri('assets/images/hero.webp')); ?>" alt="空を見上げたヤシの木のシルエット" class="hero-photo">
+    <img src="<?php echo esc_url(get_theme_file_uri('assets/images/hero.webp')); ?>" alt="空を見上げたヤシの木のシルエット" class="photo hero-photo">
   </section>
+  <div class="contributions">
+    <p class="section-label">GitHub Contributions</p>
+    <img src="https://ghchart.rshah.org/ichitaka58" alt="ichitaka58 の直近1年間の GitHub コントリビューション状況（ヒートマップ）" width="663" height="104" class="photo">
+  </div>
   <section id="about">
-    <h2>About</h2>
-    <img src="<?php echo esc_url(get_theme_file_uri('assets/images/about.webp')); ?>" alt="ヨットのマストと茅葺き屋根">
+    <div class="container about-layout">
+      <div class="about-side">
+        <p class="section-label">01 &mdash; ABOUT</p>
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/images/about.webp')); ?>" alt="ヨットのマストと茅葺き屋根" class="photo about-photo">
+      </div>
+      <div class="about-main">
+        <h2 class="section-title">About</h2>
+      </div>
+    </div>
   </section>
   <section id="skills">
-    <h2>Skills &amp; Learning</h2>
+    <div class="container">
+      <p class="section-label">02 &mdash; SKILLS</p>
+      <h2 class="section-title">Skills &amp; <i>Learning</i></h2>
+    </div>
   </section>
   <section id="works">
-    <h2>Works</h2>
+    <div class="container">
+      <p class="section-label">03 &mdash; WORKS</p>
+      <h2 class="section-title">Works</h2>
+    </div>
   </section>
   <section id="articles">
-    <h2>Articles</h2>
+    <div class="container">
+      <p class="section-label">04 &mdash; ARTICLES</p>
+      <h2 class="section-title">Articles</h2>
+    </div>
   </section>
   <section id="contact">
-    <h2>Contact</h2>
-    <img src="<?php echo esc_url(get_theme_file_uri('assets/images/contact.webp')); ?>" alt="">
+    <div class="contact-bg"></div>
+    <div class="contact-inner">
+      <p class="section-label">05 &mdash; CONTACT</p>
+      <h2 class="section-title">Contact</h2>
+      <p class="contact-text">お仕事・勉強会など、お気軽にお問い合わせください。</p>
+      <ul class="contact-links">
+        <li><a href="https://github.com/ichitaka58">GITHUB</a></li>
+        <li><a href="https://x.com/taka_ichi58">X (TWITTER)</a></li>
+      </ul>
+    </div>
   </section>
 </main>
 <?php get_footer(); ?>

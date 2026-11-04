@@ -16,9 +16,12 @@ Text Domain: ichitaka58-mono
   --color-white: #FFFFFF;
   --color-text-muted: #6B6B6B;
   --color-border: #E4E4E4;
-  --font-serif-en: 'Cormorant Garamond', serif; /* 英語の明朝体（セリフ体） */
-  --font-serif-ja: 'Shippori Mincho', serif; /* 日本語の明朝体 */
-  --font-sans: 'Noto Sans JP', sans-serif; /* ゴシック体（本文） */
+  --font-serif-en: 'Cormorant Garamond', serif;
+  /* 英語の明朝体（セリフ体） */
+  --font-serif-ja: 'Shippori Mincho', serif;
+  /* 日本語の明朝体 */
+  --font-sans: 'Noto Sans JP', sans-serif;
+  /* ゴシック体（本文） */
 }
 
 body {
@@ -91,6 +94,7 @@ a:hover {
 
 #hero h1 {
   position: absolute;
+  z-index: 1;
   left: 56px;
   bottom: 40px;
   margin: 0;
@@ -122,4 +126,148 @@ a:hover {
   width: 62%;
   height: 100%;
   object-fit: cover;
+}
+
+.contributions {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 56px;
+  box-sizing: border-box;
+  display: flex;
+  gap: 36px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.contributions img {
+  max-width: 100%;
+  height: auto;
+}
+
+.contributions .section-label {
+  font-size: 20px;
+  font-style: italic;
+  letter-spacing: .1em;
+  margin: 0;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 200px 56px;
+  box-sizing: border-box;
+}
+
+.section-label {
+  margin: 0 0 24px;
+  font-family: var(--font-serif-en);
+  font-size: 15px;
+  letter-spacing: .3em;
+  color: var(--color-text-muted);
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-serif-en);
+  font-weight: 300;
+  font-size: 96px;
+  line-height: 1;
+}
+
+.about-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 120px;
+}
+
+.about-side {
+  flex: 1 1 360px;
+}
+
+.about-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.about-main {
+  flex: 1 1 480px;
+  min-width: 0;
+  margin-top: 160px;
+}
+
+#contact {
+  position: relative;
+  min-height: 640px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.contact-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(255, 255, 255, .72), rgba(255, 255, 255, .72)), url(assets/images/contact.webp) center / cover;
+  filter: grayscale(1);
+}
+
+.contact-inner {
+  position: relative;
+  padding: 120px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+#contact .section-label {
+  margin: 0;
+  color: var(--color-black);
+}
+
+#contact .section-title {
+  font-style: italic;
+  font-size: 112px;
+}
+
+.contact-text {
+  margin: 0;
+  font-family: var(--font-serif-ja);
+  font-size: 16px;
+  line-height: 2;
+  letter-spacing: .1em;
+}
+
+.contact-links {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 48px;
+  font-family: var(--font-serif-en);
+  font-size: 20px;
+  letter-spacing: .24em;
+}
+
+.contact-links a {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid var(--color-black);
+  padding-bottom: 4px;
+}
+
+.photo {
+  filter: grayscale(1) contrast(1.06);
+  transition: filter 1.2s ease;
+}
+
+.photo:hover {
+  filter: grayscale(0) contrast(1);
 }
