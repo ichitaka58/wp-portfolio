@@ -7,6 +7,10 @@
     </div>
     <img src="<?php echo esc_url(get_theme_file_uri('assets/images/hero.webp')); ?>" alt="空を見上げたヤシの木のシルエット" class="photo hero-photo">
   </section>
+  <div class="contributions">
+    <p class="section-label">GitHub Contributions</p>
+    <img src="https://ghchart.rshah.org/ichitaka58" alt="ichitaka58 の直近1年間の GitHub コントリビューション状況（ヒートマップ）" width="663" height="104" class="photo">
+  </div>
   <section id="about">
     <div class="container about-layout">
       <div class="about-side">
