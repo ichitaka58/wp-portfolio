@@ -38,7 +38,7 @@ function ichitaka58_mono_customize_register($wp_customize)
   ));
 
   $wp_customize->add_control('skills_frequent', array(
-    'label' => '使用頻度の多いもの',
+    'label' => '使用頻度が高いもの',
     'section' => 'ichitaka58_mono_skills',
     'type' => 'text'
   ));
@@ -55,3 +55,15 @@ function ichitaka58_mono_customize_register($wp_customize)
   ));
 }
 add_action('customize_register', 'ichitaka58_mono_customize_register');
+
+// skillのリストを取得して表示する関数
+function ichitaka58_mono_skills_list($mod_name)
+{
+  $skills = get_theme_mod($mod_name);
+  $skills = explode(',', $skills);
+  foreach ($skills as $skill) {
+    $skill = trim($skill);
+    if ($skill === '') continue;
+    echo '<li>' . esc_html($skill) . '</li>';
+  }
+}
