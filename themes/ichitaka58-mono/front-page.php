@@ -58,6 +58,7 @@
             ichitaka58_mono_skills_list('skills_app');
             ?>
           </ul>
+          <p class="skills-note"><span class="skills-note-name">AWS</span><span class="skills-note-text">エクスパンション講座を2回受講し、ハンズオンでEC2へのデプロイを経験</span></p>
         </div>
       </div>
     </div>
