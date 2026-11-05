@@ -68,6 +68,22 @@
     <div class="container">
       <p class="section-label">03 &mdash; WORKS</p>
       <h2 class="section-title">Works</h2>
+      <div class="work-list">
+        <?php
+        $works = new WP_Query([
+          'post_type' => 'work',
+          'posts_per_page' => -1,
+          'orderby' => 'menu_order',
+          'order' => 'ASC'
+        ]); ?>
+        <?php while ($works->have_posts()) : ?>
+          <?php $works->the_post(); ?>
+          <article class="work">
+            <h3 class="work-title"><?php the_title(); ?></h3>
+          </article>
+        <?php endwhile; ?>
+        <?php wp_reset_postdata(); ?>
+      </div>
     </div>
   </section>
 
