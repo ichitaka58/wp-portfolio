@@ -79,7 +79,10 @@
         <?php while ($works->have_posts()) : ?>
           <?php $works->the_post(); ?>
           <article class="work">
+            <?php the_post_thumbnail(); ?>
+            <p class="work-number"><?php echo sprintf('%02d', $works->current_post + 1); ?></p>
             <h3 class="work-title"><?php the_title(); ?></h3>
+            <p class="work-excerpt"><?php echo esc_html(get_the_excerpt()); ?></p>
           </article>
         <?php endwhile; ?>
         <?php wp_reset_postdata(); ?>
