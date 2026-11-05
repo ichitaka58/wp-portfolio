@@ -24,3 +24,46 @@ function ichitaka58_mono_enqueue()
   );
 }
 add_action('wp_enqueue_scripts', 'ichitaka58_mono_enqueue');
+
+// カスタマイザーに Skills の入力欄を作る
+function ichitaka58_mono_customize_register($wp_customize)
+{
+  $wp_customize->add_section('ichitaka58_mono_skills', array(
+    'title' => 'Skills'
+  ));
+
+  $wp_customize->add_setting('skills_frequent', array(
+    'default' => 'TypeScript, React, Next.js, PHP / Laravel, TailwindCSS, JavaScript, GitHub',
+    'sanitize_callback' => 'sanitize_text_field'
+  ));
+
+  $wp_customize->add_control('skills_frequent', array(
+    'label' => '使用頻度が高いもの',
+    'section' => 'ichitaka58_mono_skills',
+    'type' => 'text'
+  ));
+
+  $wp_customize->add_setting('skills_app', array(
+    'default' => 'Python, Hono, GitHub Actions, Docker, Cloudflare, Firebase',
+    'sanitize_callback' => 'sanitize_text_field'
+  ));
+
+  $wp_customize->add_control('skills_app', array(
+    'label' => 'アプリで使用経験あり',
+    'section' => 'ichitaka58_mono_skills',
+    'type' => 'text'
+  ));
+}
+add_action('customize_register', 'ichitaka58_mono_customize_register');
+
+// skillのリストを取得して表示する関数
+function ichitaka58_mono_skills_list($mod_name)
+{
+  $skills = get_theme_mod($mod_name);
+  $skills = explode(',', $skills);
+  foreach ($skills as $skill) {
+    $skill = trim($skill);
+    if ($skill === '') continue;
+    echo '<li>' . esc_html($skill) . '</li>';
+  }
+}

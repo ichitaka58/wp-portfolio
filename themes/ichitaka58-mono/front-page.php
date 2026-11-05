@@ -38,7 +38,29 @@
   <section id="skills">
     <div class="container">
       <p class="section-label">02 &mdash; SKILLS</p>
-      <h2 class="section-title">Skills &amp; <i>Learning</i></h2>
+      <div class="skills-head">
+        <h2 class="section-title">Skills &amp; <i>Learning</i></h2>
+        <p class="skills-lead">これまでに学んだ言語やフレームワーク、ツール等です。開発現場経験はありませんので、学習経験、個人開発レベルとなります。</p>
+      </div>
+      <div class="skills-columns">
+        <div>
+          <h3 class="skills-heading">使用頻度が高いもの</h3>
+          <ul class="skills-list">
+            <?php
+            ichitaka58_mono_skills_list('skills_frequent');
+            ?>
+          </ul>
+        </div>
+        <div>
+          <h3 class="skills-heading">アプリで使用経験あり</h3>
+          <ul class="skills-list">
+            <?php
+            ichitaka58_mono_skills_list('skills_app');
+            ?>
+          </ul>
+          <p class="skills-note"><span class="skills-note-name">AWS</span><span class="skills-note-text">エクスパンション講座を2回受講し、ハンズオンでEC2へのデプロイを経験</span></p>
+        </div>
+      </div>
     </div>
   </section>
 
