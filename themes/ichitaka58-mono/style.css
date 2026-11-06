@@ -369,7 +369,7 @@ a:hover {
 }
 
 .about-body figure {
-  margin: 64px 0 0 ;
+  margin: 64px 0 0;
 }
 
 .about-body table {
@@ -404,4 +404,35 @@ a:hover {
 
 .about-body .has-inline-color:hover {
   filter: grayscale(0);
+}
+
+.works-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin-bottom: 96px;
+}
+
+.work-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 96px 80px;
+}
+
+.work-photo {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.work-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.work:nth-child(even) {
+  margin-top: 200px;
 }
