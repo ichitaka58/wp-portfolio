@@ -83,6 +83,16 @@
             <p class="work-number"><?php echo sprintf('%02d', $works->current_post + 1); ?></p>
             <h3 class="work-title"><?php the_title(); ?></h3>
             <p class="work-excerpt"><?php echo esc_html(get_the_excerpt()); ?></p>
+            <?php
+            $terms = get_the_terms(get_the_ID(), 'skill');
+            if (is_array($terms)) :
+              $names = [];
+              foreach ($terms as $term) {
+                $names[] = $term->name;
+              }
+            ?>
+              <p class="work-skills"><?php echo esc_html(implode(' / ', $names)); ?></p>
+            <?php endif; ?>
           </article>
         <?php endwhile; ?>
         <?php wp_reset_postdata(); ?>
