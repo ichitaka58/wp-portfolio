@@ -67,7 +67,10 @@
   <section id="works">
     <div class="container">
       <p class="section-label">03 &mdash; WORKS</p>
-      <h2 class="section-title">Works</h2>
+      <div class="works-head">
+        <h2 class="section-title">Works</h2>
+        <p class="works-lead">これまでの制作実績の一部です。</p>
+      </div>
       <div class="work-list">
         <?php
         $works = new WP_Query([
@@ -79,31 +82,37 @@
         <?php while ($works->have_posts()) : ?>
           <?php $works->the_post(); ?>
           <article class="work">
-            <?php the_post_thumbnail(); ?>
-            <p class="work-number"><?php echo sprintf('%02d', $works->current_post + 1); ?></p>
-            <h3 class="work-title"><?php the_title(); ?></h3>
-            <p class="work-excerpt"><?php echo esc_html(get_the_excerpt()); ?></p>
-            <?php
-            $terms = get_the_terms(get_the_ID(), 'skill');
-            if (is_array($terms)) :
-              $names = [];
-              foreach ($terms as $term) {
-                $names[] = $term->name;
-              }
-            ?>
-              <p class="work-skills"><?php echo esc_html(implode(' / ', $names)); ?></p>
-            <?php endif; ?>
-            <div class="work-urls">
-              <?php
-              $github_url = esc_url(get_post_meta(get_the_ID(), '_ichitaka58_github_url', true));
-              $demo_url = esc_url(get_post_meta(get_the_ID(), '_ichitaka58_demo_url', true));
-              if ($github_url) :
-              ?>
-                <a href="<?php echo $github_url; ?>" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <?php endif; ?>
-              <?php if ($demo_url) : ?>
-                <a href="<?php echo $demo_url; ?>" target="_blank" rel="noopener noreferrer">Demo</a>
-              <?php endif; ?>
+            <div class="work-photo">
+              <?php the_post_thumbnail(); ?>
+            </div>
+            <div class="work-info">
+              <p class="work-number"><?php echo sprintf('%02d', $works->current_post + 1); ?></p>
+              <div class="work-body">
+                <h3 class="work-title"><?php the_title(); ?></h3>
+                <p class="work-excerpt"><?php echo esc_html(get_the_excerpt()); ?></p>
+                <?php
+                $terms = get_the_terms(get_the_ID(), 'skill');
+                if (is_array($terms)) :
+                  $names = [];
+                  foreach ($terms as $term) {
+                    $names[] = $term->name;
+                  }
+                ?>
+                  <p class="work-skills"><?php echo esc_html(implode(' / ', $names)); ?></p>
+                <?php endif; ?>
+                <div class="work-urls">
+                  <?php
+                  $github_url = esc_url(get_post_meta(get_the_ID(), '_ichitaka58_github_url', true));
+                  $demo_url = esc_url(get_post_meta(get_the_ID(), '_ichitaka58_demo_url', true));
+                  if ($github_url) :
+                  ?>
+                    <a href="<?php echo $github_url; ?>" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <?php endif; ?>
+                  <?php if ($demo_url) : ?>
+                    <a href="<?php echo $demo_url; ?>" target="_blank" rel="noopener noreferrer">Demo</a>
+                  <?php endif; ?>
+                </div>
+              </div>
             </div>
           </article>
         <?php endwhile; ?>
