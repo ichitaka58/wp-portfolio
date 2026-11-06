@@ -93,6 +93,18 @@
             ?>
               <p class="work-skills"><?php echo esc_html(implode(' / ', $names)); ?></p>
             <?php endif; ?>
+            <div class="work-urls">
+              <?php
+              $github_url = esc_url(get_post_meta(get_the_ID(), '_ichitaka58_github_url', true));
+              $demo_url = esc_url(get_post_meta(get_the_ID(), '_ichitaka58_demo_url', true));
+              if ($github_url) :
+              ?>
+                <a href="<?php echo $github_url; ?>" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <?php endif; ?>
+              <?php if ($demo_url) : ?>
+                <a href="<?php echo $demo_url; ?>" target="_blank" rel="noopener noreferrer">Demo</a>
+              <?php endif; ?>
+            </div>
           </article>
         <?php endwhile; ?>
         <?php wp_reset_postdata(); ?>
