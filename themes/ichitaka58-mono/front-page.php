@@ -123,8 +123,11 @@
 
   <section id="articles">
     <div class="container">
-      <p class="section-label">04 &mdash; ARTICLES</p>
-      <h2 class="section-title">Articles</h2>
+      <div class="articles-head">
+        <p class="section-label">04 &mdash; ARTICLES</p>
+        <h2 class="section-title">Articles</h2>
+        <p class="articles-lead">Qiitaの記事</p>
+      </div>
       <?php echo do_shortcode('[ichitaka58_qiita]'); ?>
     </div>
   </section>
