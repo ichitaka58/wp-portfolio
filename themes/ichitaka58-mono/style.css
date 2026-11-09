@@ -515,3 +515,20 @@ a:hover {
   border-bottom: 1px solid var(--color-black);
   padding-bottom: 4px;
 }
+
+.ichitaka58-qiita {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.ichitaka58-qiita__item {
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.ichitaka58-qiita__item:hover {
+  box-shadow: none;
+}
