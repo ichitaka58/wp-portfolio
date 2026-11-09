@@ -122,7 +122,7 @@
   </section>
 
   <section id="articles">
-    <div class="container">
+    <div class="container articles-layout">
       <div class="articles-head">
         <p class="section-label">04 &mdash; ARTICLES</p>
         <h2 class="section-title">Articles</h2>
