@@ -515,3 +515,70 @@ a:hover {
   border-bottom: 1px solid var(--color-black);
   padding-bottom: 4px;
 }
+
+.ichitaka58-qiita {
+  grid-template-columns: 1fr;
+  gap: 0;
+  flex: 2 1 520px;
+  min-width: 0;
+  margin: 0;
+}
+
+.ichitaka58-qiita__item {
+  padding: 32px 0;
+  background: none;
+  border: none;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  box-shadow: none;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 32px;
+}
+
+.ichitaka58-qiita__item:first-child {
+  border-top-color: var(--color-black);
+}
+
+.ichitaka58-qiita__item:last-child {
+  border-bottom: 1px solid var(--color-black);
+}
+
+.ichitaka58-qiita__item:hover {
+  box-shadow: none;
+}
+
+.ichitaka58-qiita__date {
+  flex: 0 0 140px;
+  order: -1;
+  font-family: var(--font-serif-en);
+  font-size: 17px;
+  letter-spacing: .1em;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.ichitaka58-qiita__link {
+  flex: 1;
+  font-family: var(--font-serif-ja);
+  font-size: 18px;
+  color: var(--color-black);
+}
+
+.articles-layout {
+  display: flex;
+  gap: 96px;
+  flex-wrap: wrap;
+}
+
+.articles-head {
+  flex: 1 1 300px;
+}
+
+.articles-lead {
+  margin: 16px 0 0;
+  font-family: var(--font-serif-ja);
+  font-size: 15px;
+  letter-spacing: .3em;
+  color: var(--color-text-muted);
+}
