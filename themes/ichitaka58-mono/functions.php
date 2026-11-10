@@ -4,6 +4,11 @@
 function ichitaka58_mono_setup()
 {
   add_theme_support('title-tag');
+  register_nav_menus(
+    array(
+      'primary' => 'メインメニュー',
+    )
+  );
 }
 add_action('after_setup_theme', 'ichitaka58_mono_setup');
 
