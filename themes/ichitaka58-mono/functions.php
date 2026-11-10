@@ -4,6 +4,11 @@
 function ichitaka58_mono_setup()
 {
   add_theme_support('title-tag');
+  register_nav_menus(
+    array(
+      'primary' => 'メインメニュー',
+    )
+  );
 }
 add_action('after_setup_theme', 'ichitaka58_mono_setup');
 
@@ -21,6 +26,15 @@ function ichitaka58_mono_enqueue()
     get_stylesheet_uri(),
     array('ichitaka58-mono-fonts'),
     wp_get_theme()->get('Version')
+  );
+  wp_enqueue_script(
+    'ichitaka58-mono-nav',
+    get_theme_file_uri('assets/js/nav.js'),
+    array(),
+    wp_get_theme()->get('Version'),
+    array(
+      'strategy' => 'defer'
+    )
   );
 }
 add_action('wp_enqueue_scripts', 'ichitaka58_mono_enqueue');
