@@ -146,12 +146,12 @@ a:hover {
 #hero h1 {
   position: absolute;
   z-index: 1;
-  left: 56px;
+  left: 24px;
   bottom: 40px;
   margin: 0;
   font-family: var(--font-serif-en);
   font-weight: 300;
-  font-size: 200px;
+  font-size: clamp(64px, 16vw, 200px);
   line-height: .85;
   letter-spacing: -.02em;
   color: var(--color-white);
@@ -645,5 +645,10 @@ a:hover {
     border-bottom: none;
     position: static;
     background: none;
+  }
+
+  #hero h1 {
+    left: 56px;
+    font-size: 200px;
   }
 }
