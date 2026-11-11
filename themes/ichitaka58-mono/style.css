@@ -227,7 +227,7 @@ a:hover {
   margin: 0;
   font-family: var(--font-serif-en);
   font-weight: 300;
-  font-size: 96px;
+  font-size: clamp(84px, 10vw, 96px);
   line-height: 1;
 }
 
@@ -282,7 +282,7 @@ a:hover {
 
 .skills-columns {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 80px;
 }
 
@@ -348,7 +348,7 @@ a:hover {
 
 .contact-inner {
   position: relative;
-  padding: 120px 16px;
+  padding: 120px 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -362,7 +362,7 @@ a:hover {
 
 #contact .section-title {
   font-style: italic;
-  font-size: 112px;
+  font-size: clamp(84px, 12vw, 112px);
 }
 
 .contact-text {
