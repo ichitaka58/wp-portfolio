@@ -140,7 +140,7 @@ a:hover {
 #hero {
   position: relative;
   display: flex;
-  height: 860px;
+  height: calc(100svh - 91px);
 }
 
 #hero h1 {
@@ -649,6 +649,10 @@ a:hover {
 
   .nav-toggle {
     display: none;
+  }
+
+  #hero {
+    height: 860px;
   }
 
   #hero h1 {
