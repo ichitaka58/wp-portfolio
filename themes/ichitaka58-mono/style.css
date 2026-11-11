@@ -127,7 +127,7 @@ a:hover {
 .site-footer {
   background: var(--color-black);
   color: var(--color-white);
-  padding: 40px 56px;
+  padding: 40px 24px;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -159,8 +159,8 @@ a:hover {
 }
 
 .hero-copy {
-  flex: 1;
-  padding: 96px 56px;
+  flex: none;
+  padding: 40px 24px;
   writing-mode: vertical-rl;
 }
 
@@ -172,9 +172,15 @@ a:hover {
   letter-spacing: .3em;
 }
 
+.hero-copy-indent {
+  padding-inline-start: 5em;
+}
+
 .hero-photo {
   display: block;
-  width: 62%;
+  flex: 1;
+  width: auto;
+  min-width: 0;
   height: 100%;
   object-fit: cover;
 }
@@ -182,7 +188,7 @@ a:hover {
 .contributions {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 56px;
+  padding: 56px 24px;
   box-sizing: border-box;
   display: flex;
   gap: 36px;
@@ -205,7 +211,7 @@ a:hover {
 .container {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 200px 56px;
+  padding: 200px 24px;
   box-sizing: border-box;
 }
 
@@ -221,7 +227,7 @@ a:hover {
   margin: 0;
   font-family: var(--font-serif-en);
   font-weight: 300;
-  font-size: 96px;
+  font-size: clamp(84px, 10vw, 96px);
   line-height: 1;
 }
 
@@ -276,7 +282,7 @@ a:hover {
 
 .skills-columns {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 80px;
 }
 
@@ -342,7 +348,7 @@ a:hover {
 
 .contact-inner {
   position: relative;
-  padding: 120px 16px;
+  padding: 120px 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -356,7 +362,7 @@ a:hover {
 
 #contact .section-title {
   font-style: italic;
-  font-size: 112px;
+  font-size: clamp(84px, 12vw, 112px);
 }
 
 .contact-text {
@@ -579,9 +585,9 @@ a:hover {
   border-top: 1px solid var(--color-border);
   border-radius: 0;
   box-shadow: none;
-  flex-direction: row;
-  align-items: baseline;
-  gap: 32px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
 }
 
 .ichitaka58-qiita__item:first-child {
@@ -597,7 +603,7 @@ a:hover {
 }
 
 .ichitaka58-qiita__date {
-  flex: 0 0 140px;
+  flex: none;
   order: -1;
   font-family: var(--font-serif-en);
   font-size: 17px;
@@ -651,6 +657,10 @@ a:hover {
     display: none;
   }
 
+  .container {
+    padding: 200px 56px;
+  }
+
   #hero {
     height: 860px;
   }
@@ -658,5 +668,33 @@ a:hover {
   #hero h1 {
     left: 56px;
     font-size: 200px;
+  }
+
+  .hero-copy {
+    flex: 1;
+    padding: 96px 56px;
+  }
+
+  .hero-photo {
+    flex: none;
+    width: 62%;
+  }
+
+  .contributions {
+    padding: 56px;
+  }
+
+  .ichitaka58-qiita__item {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 32px;
+  }
+
+  .ichitaka58-qiita__date {
+    flex: 0 0 140px;
+  }
+
+  .site-footer {
+    padding: 40px 56px;
   }
 }

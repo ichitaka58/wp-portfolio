@@ -4,7 +4,7 @@
   <section id="hero">
     <h1>ichitaka58</h1>
     <div class="hero-copy">
-      <p>三十年以上勤めたＴＶ業界を退社<br>Ｏｖｅｒ５０でプログラミングを始めた人</p>
+      <p>ＴＶ業界三十年以上<br><span class="hero-copy-indent">×エンジニア挑戦。</span></p>
     </div>
     <img src="<?php echo esc_url(get_theme_file_uri('assets/images/hero.webp')); ?>" alt="空を見上げたヤシの木のシルエット" class="photo hero-photo">
   </section>
