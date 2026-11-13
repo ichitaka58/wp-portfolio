@@ -1,9 +1,14 @@
 <?php
 
-// テーマの機能を有効にする（タイトルを WordPress に出させる）
+// テーマの機能を有効にする（タイトル・アイキャッチ画像・メニュー）
 function ichitaka58_mono_setup()
 {
+  // <title> タグを WordPress に出させる（header.php の wp_head() の中に出る）
   add_theme_support('title-tag');
+  // アイキャッチ画像を使えるようにする（Works の画像。front-page.php の the_post_thumbnail() で表示）
+  add_theme_support('post-thumbnails');
+  // 「外観 → メニュー」で使うメニューの場所を登録する
+  // 'primary' は header.php の wp_nav_menu() の theme_location で呼ぶ名前
   register_nav_menus(
     array(
       'primary' => 'メインメニュー',
@@ -12,24 +17,27 @@ function ichitaka58_mono_setup()
 }
 add_action('after_setup_theme', 'ichitaka58_mono_setup');
 
-// CSSとGoogle Fontsを読み込む
+// Google Fonts・CSS・JavaScript を読み込む
 function ichitaka58_mono_enqueue()
 {
+  // Google Fonts を読み込む（バージョンは null：URL に ?ver= を付けない）
   wp_enqueue_style(
     'ichitaka58-mono-fonts',
     'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Shippori+Mincho:wght@400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap',
     array(),
     null
   );
+  // style.cssを読み込む（フォントの後に読む。テーマのバージョンを付けて、更新したときに古いキャッシュが使われないようにする）
   wp_enqueue_style(
     'ichitaka58-mono-style',
     get_stylesheet_uri(),
     array('ichitaka58-mono-fonts'),
     wp_get_theme()->get('Version')
   );
+  // スマホ用メニューの開け閉めをする nav.js を読み込む（defer：HTML を読み終えてから動かす）
   wp_enqueue_script(
     'ichitaka58-mono-nav',
-    get_theme_file_uri('assets/js/nav.js'),
+    get_theme_file_uri('assets/js/nav.js'), // テーマフォルダの中のファイルの URL を作る
     array(),
     wp_get_theme()->get('Version'),
     array(
@@ -73,6 +81,8 @@ add_action('customize_register', 'ichitaka58_mono_customize_register');
 // skillのリストを取得して表示する関数
 function ichitaka58_mono_skills_list($mod_name)
 {
+  // カスタマイザーで保存した文字列を取り出す（例："TypeScript, React, Next.js"）
+  // $mod_name は 'skills_frequent' か 'skills_app'（front-page.php から渡す）
   $skills = get_theme_mod($mod_name);
   $skills = explode(',', $skills);
   foreach ($skills as $skill) {
@@ -81,3 +91,15 @@ function ichitaka58_mono_skills_list($mod_name)
     echo '<li>' . esc_html($skill) . '</li>';
   }
 }
+
+// 投稿・アーカイブ・検索を使わないので 404 にする
+function ichitaka58_mono_redirect_to_404()
+{
+  // is_singular('post')：通常の投稿の詳細 / is_archive()：カテゴリー・日付などの一覧 / is_search()：検索結果
+  if (is_singular('post') || is_archive() || is_search()) {
+    global $wp_query; // WordPressが今表示しようとしているページの情報
+    $wp_query->set_404(); // 「見つからないページ」に切り替える → 404.php が使われる
+    status_header(404); // ブラウザに返す番号も 404 にする
+  }
+}
+add_action('template_redirect', 'ichitaka58_mono_redirect_to_404');
