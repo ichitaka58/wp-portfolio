@@ -139,8 +139,8 @@
       <h2 class="section-title">Contact</h2>
       <p class="contact-text">お仕事・勉強会など、お気軽にお問い合わせください。</p>
       <ul class="contact-links">
-        <li><a href="https://github.com/ichitaka58">GITHUB</a></li>
-        <li><a href="https://x.com/taka_ichi58">X (TWITTER)</a></li>
+        <li><a href="https://github.com/ichitaka58" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://x.com/taka_ichi58" target="_blank" rel="noopener noreferrer">X</a></li>
       </ul>
     </div>
   </section>
