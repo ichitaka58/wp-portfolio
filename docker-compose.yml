@@ -20,6 +20,24 @@ services:
       - ./plugins/ichitaka58-qiita:/var/www/html/wp-content/plugins/ichitaka58-qiita
       - ./plugins/ichitaka58-works:/var/www/html/wp-content/plugins/ichitaka58-works
 
+  wpcli:
+    image: wordpress:cli
+    profiles: ["cli"] # docker compose up では起動しない
+    user: "33:33" # wordpress コンテナと同じ www-data
+    depends_on:
+      - db
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_DB_NAME: ${DB_DATABASE}
+    volumes:
+      - wp_data:/var/www/html
+      - ./themes/ichitaka58:/var/www/html/wp-content/themes/ichitaka58
+      - ./themes/ichitaka58-mono:/var/www/html/wp-content/themes/ichitaka58-mono
+      - ./plugins/ichitaka58-qiita:/var/www/html/wp-content/plugins/ichitaka58-qiita
+      - ./plugins/ichitaka58-works:/var/www/html/wp-content/plugins/ichitaka58-works
+
   db:
     image: mysql:8.4 # LTS(長期サポート版)
     restart: unless-stopped
