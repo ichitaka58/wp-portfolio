@@ -135,3 +135,19 @@ function ichitaka58_mono_replace_error_message($error_message)
   return 'ユーザー名またはパスワードが違います。';
 }
 add_filter('login_errors', 'ichitaka58_mono_replace_error_message');
+
+// サイトマップのPostsからWorksを消す
+function ichitaka58_mono_hide_work_sitemaps($post_types)
+{
+  unset($post_types['work']);
+  return $post_types;
+}
+add_filter('wp_sitemaps_post_types', 'ichitaka58_mono_hide_work_sitemaps');
+
+// サイトマップのTaxonomiesからskillを消す
+function ichitaka58_mono_hide_skill_sitemaps($taxonomies)
+{
+  unset($taxonomies['skill']);
+  return $taxonomies;
+}
+add_filter('wp_sitemaps_taxonomies', 'ichitaka58_mono_hide_skill_sitemaps');
