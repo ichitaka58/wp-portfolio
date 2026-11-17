@@ -103,3 +103,35 @@ function ichitaka58_mono_redirect_to_404()
   }
 }
 add_action('template_redirect', 'ichitaka58_mono_redirect_to_404');
+
+// ログインしていない人には REST API のユーザー一覧を見せない
+function ichitaka58_mono_hide_user_endpoints($endpoints)
+{
+  if (is_user_logged_in()) return $endpoints;
+  unset($endpoints['/wp/v2/users'], $endpoints['/wp/v2/users/(?P<id>[\d]+)'], $endpoints['/wp/v2/users/me']);
+  return $endpoints;
+}
+add_filter('rest_endpoints', 'ichitaka58_mono_hide_user_endpoints', 10, 1);
+
+// サイトマップのユーザー一覧を消す
+function ichitaka58_mono_hide_user_sitemaps($provider, $name)
+{
+  if ($name === 'users') return false;
+  return $provider;
+}
+add_filter('wp_sitemaps_add_provider', 'ichitaka58_mono_hide_user_sitemaps', 10, 2);
+
+// 作成者のユーザー名をURLに表示させない
+function ichitaka58_mono_redirect_canonical($redirect_url)
+{
+  if (is_author()) return false;
+  return $redirect_url;
+}
+add_filter('redirect_canonical', 'ichitaka58_mono_redirect_canonical');
+
+// ログインのエラー文を1つにして、ユーザー名が合っているかをわからなくする
+function ichitaka58_mono_replace_error_message($error_message)
+{
+  return 'ユーザー名またはパスワードが違います。';
+}
+add_filter('login_errors', 'ichitaka58_mono_replace_error_message');
