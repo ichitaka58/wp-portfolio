@@ -158,13 +158,15 @@ function ichitaka58_mono_ogp_tags()
   $ogp_title = get_bloginfo('name'); // サイトのタイトル
   $ogp_description = get_bloginfo('description'); // キャッチフレーズ
   $ogp_url = home_url('/'); // ホーム画面URL
-  $ogp_image = get_theme_file_uri('assets/images/ogp.png'); // ファイルのURL
+  $ogp_image = get_theme_file_uri('assets/images/ogp.png'); // 画像ファイルのURL
+  $twitter_image = get_theme_file_uri('assets/images/ogp-square.png'); // X用の画像ファイルのURL
 
   echo '<meta property="og:title" content="' . esc_attr($ogp_title) . '">' . "\n";
   echo '<meta property="og:description" content="' . esc_attr($ogp_description) . '">' . "\n";
   echo '<meta property="og:url" content="' . esc_url($ogp_url) . '">' . "\n";
   echo '<meta property="og:image" content="' . esc_url($ogp_image) . '">' . "\n";
   echo '<meta property="og:type" content="website">' . "\n";
-  echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
+  echo '<meta name="twitter:card" content="summary">' . "\n";
+  echo '<meta name="twitter:image" content="' . esc_url($twitter_image) . '">' . "\n";
 }
 add_action('wp_head', 'ichitaka58_mono_ogp_tags');
