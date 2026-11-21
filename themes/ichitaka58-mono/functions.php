@@ -129,12 +129,66 @@ function ichitaka58_mono_redirect_canonical($redirect_url)
 }
 add_filter('redirect_canonical', 'ichitaka58_mono_redirect_canonical');
 
+// IPを取り出してtransientの名前をつくる関数
+function ichitaka58_mono_login_fail_key()
+{
+  // クライアントのIPアドレスを取得
+  $ip = $_SERVER['REMOTE_ADDR'];
+  // IPアドレス毎に一意のTransientキーを作成
+  $transient_key = 'ichitaka58_mono_login_fail_' . $ip;
+
+  return $transient_key;
+}
+
+// 回数を読んで数にする
+function ichitaka58_mono_get_login_attempts()
+{
+  return (int) get_transient(ichitaka58_mono_login_fail_key());
+}
+
+// 3以上か調べる
+function ichitaka58_mono_is_login_locked()
+{
+  return ichitaka58_mono_get_login_attempts() >= 3;
+}
+
 // ログインのエラー文を1つにして、ユーザー名が合っているかをわからなくする
 function ichitaka58_mono_replace_error_message($error_message)
 {
+  if (ichitaka58_mono_is_login_locked()) {
+    return 'ログイン試行回数が上限を超えました。しばらくしてから再度お試しください。';
+  }
   return 'ユーザー名またはパスワードが違います。';
 }
 add_filter('login_errors', 'ichitaka58_mono_replace_error_message');
+
+// ログイン失敗時に回数をカウントしてtransientに保存
+function ichitaka58_mono_login_failed()
+{
+  $attempts = ichitaka58_mono_get_login_attempts();
+  // 失敗回数を1増やす
+  $attempts++;
+  // 15分間失敗回数を保存する
+  set_transient(ichitaka58_mono_login_fail_key(), $attempts, 15 * MINUTE_IN_SECONDS);
+}
+add_action('wp_login_failed', 'ichitaka58_mono_login_failed');
+
+// パスワード確認の後に失敗回数をチェックしてブロックする
+function ichitaka58_mono_check_login_attempts($user, $username, $password)
+{
+  if (empty($username) || empty($password)) {
+    return $user;
+  }
+  // 3回以上失敗していたらエラーを返し、ログインを拒否
+  if (ichitaka58_mono_is_login_locked()) {
+    return new WP_Error(
+      'too_many_attempts',
+      '<strong>エラー</strong>: ログイン試行回数が上限を超えました。しばらくしてから再度お試しください。'
+    );
+  }
+  return $user;
+}
+add_filter('authenticate', 'ichitaka58_mono_check_login_attempts', 30, 3);
 
 // サイトマップのPostsからWorksを消す
 function ichitaka58_mono_hide_work_sitemaps($post_types)
