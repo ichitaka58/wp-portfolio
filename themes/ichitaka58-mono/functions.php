@@ -224,3 +224,22 @@ function ichitaka58_mono_ogp_tags()
   echo '<meta name="twitter:image" content="' . esc_url($twitter_image) . '">' . "\n";
 }
 add_action('wp_head', 'ichitaka58_mono_ogp_tags');
+
+// GA4のタグをheadに挿入する
+function ichitaka58_mono_ga4_tag()
+{
+  if (is_user_logged_in()) return;
+?>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JH13MYMMLM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-JH13MYMMLM');
+  </script>
+<?php
+}
+add_action('wp_head', 'ichitaka58_mono_ga4_tag');
